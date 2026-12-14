@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Secret Garden</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Parisienne&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<div class="full" id="dawn"></div>
+<div id="ground"></div>
+<svg class="full" id="garden" role="img" aria-label="Garden"></svg>
+
+<section class="full center" id="intro">
+  <p>Someone planted something for you...</p>
+  <button id="seed" aria-label="Tap the seed"></button>
+  <p>Tap the seed</p>
+</section>
+
+<div id="hud" hidden aria-live="polite">Tap the grass to plant a flower<br><span id="count">0 of 5 secrets found</span></div>
+<button id="plant" hidden>Plant a flower</button>
+
+<section class="full center veil" id="secret" hidden><div class="card"><p id="msg"></p><button id="close">Keep it</button></div></section>
+
+<section class="full center" id="party" hidden><h1></h1><button id="openLetter">Open your letter</button></section>
+
+<section class="full center veil" id="letter" hidden>
+  <button id="env" aria-label="Open the envelope"></button>
+  <div class="card" hidden><p id="text"></p><button id="again">Plant it again</button></div>
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>

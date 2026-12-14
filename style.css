@@ -1,0 +1,46 @@
+:root{--night:#141a3a;--blush:#f4c6cf;--cream:#fff6ea;--sage:#8fae8b;--ink:#3b2b45;--card:#fff6ea;color-scheme:light dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#f6e9df}}
+:root[data-theme="dark"]{--card:#f6e9df}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--night);font:600 1.15rem/1.5 "Cormorant Garamond",Georgia,serif;color:var(--cream);-webkit-tap-highlight-color:transparent}
+.full{position:fixed;top:0;right:0;bottom:0;left:0}
+html{-webkit-text-size-adjust:100%}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button{-webkit-appearance:none;appearance:none;touch-action:manipulation}
+.pop,.sway{transform-box:view-box;transform-origin:0 0}
+#dawn{background:linear-gradient(#a9a3d0,var(--blush) 45%,var(--cream) 75%);opacity:0;transition:opacity 4s}
+#ground{position:fixed;left:-10%;right:-10%;bottom:-8%;height:40%;background:linear-gradient(var(--sage),#5f8168);border-radius:50% 50% 0 0/35% 35% 0 0;transform:translateY(110%);transition:transform 2s}
+.day #dawn{opacity:1}.day #ground{transform:none}.day{color:var(--ink)}
+svg{width:100%;height:100%;display:block;touch-action:manipulation}
+.fly{position:fixed;width:4px;height:4px;border-radius:50%;background:#ffe9a3;box-shadow:0 0 10px 3px #ffe9a3;animation:drift 7s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{0%{opacity:.1}50%{opacity:1}100%{transform:translate(30px,-50px);opacity:.2}}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:28px}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer;border:0;border-radius:99px;padding:10px 24px;background:var(--ink);color:var(--cream)}
+button:focus-visible{outline:3px solid #e8a53d;outline-offset:3px}
+#seed{width:90px;height:110px;background:radial-gradient(circle at 40% 35%,#fff7cf,#e8a53d 70%);border-radius:50% 50% 50% 50%/65% 65% 38% 38%;animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 70px 24px #ffd77a88;transform:scale(1.06)}}
+h1{font:400 clamp(2.8rem,13vw,5.5rem)/1.2 "Parisienne",cursive;animation:rise 1.6s both}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+#hud{position:fixed;top:calc(env(safe-area-inset-top,0px) + 18px);left:0;right:0;text-align:center;pointer-events:none;padding:0 16px}
+#plant{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);left:50%;transform:translateX(-50%);white-space:nowrap}
+.veil{background:#141a3a88;z-index:5;padding:20px}
+.card{background:var(--card);color:var(--ink);border-radius:120px 120px 18px 18px;padding:48px 28px 28px;width:min(360px,100%);max-height:85%;overflow:auto;animation:rise .5s both}
+.card p{margin-bottom:20px;font-size:1.35rem}
+#party{justify-content:flex-start;padding-top:8vh;pointer-events:none}
+#party button{pointer-events:auto;position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 16px)}
+.petal{position:fixed;top:-20px;width:11px;height:16px;border-radius:80% 0;animation:fall linear infinite;pointer-events:none;z-index:3}
+@keyframes fall{to{transform:translate(60px,110vh) rotate(540deg)}}
+#env{position:relative;width:230px;height:150px;background:var(--blush);border-radius:10px;padding:0}
+#env::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:#e9a9b8;clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:transform .8s}
+#env.open::before{transform:scaleY(-.8)}
+#text{white-space:pre-wrap;text-align:left;font-size:1.25rem;min-height:8em}
+/* flower animation */
+.stem{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.pop{animation:pop .9s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes pop{from{transform:scale(0)}}
+.sway{animation:sway 4s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.stem{stroke-dashoffset:0}.petal,.fly{display:none}}
